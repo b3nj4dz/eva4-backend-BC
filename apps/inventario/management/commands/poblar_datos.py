@@ -1,5 +1,5 @@
-from django.core.management.base import BaseCommand
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Group, Permission, User
+from django.core.management.base import BaseCommand, CommandError
 from apps.inventario.models import CategoriaEquipo, EquipoInformatico
 
 
@@ -15,9 +15,44 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS("✓ Superusuario 'admin_test' creado."))
 
         # 2. Crear Usuario Estándar de Prueba (Cliente Particular/Empresa)
-        if not User.objects.filter(username="cliente_test").exists():
-            User.objects.create_user("cliente_test", "cliente@techrental.cl", "cliente123")
+        cliente_user, cliente_creado = User.objects.get_or_create(
+            username="cliente_test",
+            defaults={"email": "cliente@techrental.cl"},
+        )
+        if cliente_creado:
+            cliente_user.set_password("cliente123")
+            cliente_user.save(update_fields=("password",))
             self.stdout.write(self.style.SUCCESS("✓ Usuario estándar 'cliente_test' creado."))
+        if cliente_user.is_staff or cliente_user.is_superuser:
+            raise CommandError(
+                "'cliente_test' tiene privilegios administrativos; "
+                "revisa la cuenta antes de asignarla al grupo de solo lectura."
+            )
+
+        grupo_consulta, _ = Group.objects.get_or_create(
+            name="Consulta API Inventario"
+        )
+        permisos_lectura = Permission.objects.filter(
+            content_type__app_label="inventario",
+            codename__in=(
+                "view_categoriaequipo",
+                "view_equipoinformatico",
+            ),
+        )
+        if permisos_lectura.count() != 2:
+            raise CommandError(
+                "No se encontraron los permisos de lectura de inventario. "
+                "Ejecuta primero las migraciones."
+            )
+
+        grupo_consulta.permissions.set(permisos_lectura)
+        cliente_user.groups.add(grupo_consulta)
+        self.stdout.write(
+            self.style.SUCCESS(
+                "✓ 'cliente_test' asignado al grupo de consulta de inventario "
+                "(solo lectura)."
+            )
+        )
 
         # 3. Crear Categorías Adaptadas a Todo Público
         categorias_data = [

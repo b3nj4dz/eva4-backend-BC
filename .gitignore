@@ -11,6 +11,8 @@ __pycache__/
 staticfiles/
 
 .env
+*.sqlite3
+/media/
 
 .vscode/
 .idea/

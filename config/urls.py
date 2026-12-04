@@ -9,6 +9,7 @@ urlpatterns = [
     path('usuarios/', include('apps.usuarios.urls', namespace='usuarios')),
     path('inventario/', include('apps.inventario.urls', namespace='inventario')),
     path('cotizaciones/', include('apps.cotizaciones.urls', namespace='cotizaciones')),
+    path('api/', include('apps.inventario.api_urls')),
 ]
 
 if settings.DEBUG:

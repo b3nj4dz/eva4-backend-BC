@@ -11,9 +11,44 @@ Plataforma web desarrollada en Django y Bootstrap 5 para la gestión de arriendo
 * **Entidad Principal Gestionable (ORM):** `EquipoInformatico`
 * **Propósito de la Sesión (`request.session`):** Cotizador de flota con cálculo transitorio de días de arriendo, IVA (19%) y garantía reembolsable.
 
+Edita `.env` y reemplaza `SECRET_KEY` por una clave aleatoria privada. Luego instala las dependencias e inicializa la aplicación:
+
+```powershell
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py poblar_datos
+python manage.py runserver
+```
+
+## 🔐 Usuarios de prueba
+
+El comando `python manage.py poblar_datos` crea estas cuentas para pruebas locales:
+
+| Tipo de cuenta | Usuario | Contraseña |
+|---|---|---|
+| Administrador | `admin_test` | `admin123` |
+| Cliente | `cliente_test` | `cliente123` |
+
+`cliente_test` pertenece al grupo `Consulta API Inventario`, que tiene únicamente permisos de lectura para categorías y equipos. No puede crear, modificar ni eliminar esos modelos.
+
+## API REST de inventario
+
+La API JSON está disponible bajo `/api/`:
+
+| Recurso | Colección | Detalle |
+|---|---|---|
+| Categorías | `/api/categorias/` | `/api/categorias/<id>/` |
+| Equipos | `/api/equipos/` | `/api/equipos/<id>/` |
+
+Las colecciones aceptan `GET` y `POST`; los detalles aceptan `GET`, `PUT`, `PATCH` y `DELETE`. Las solicitudes requieren los permisos del modelo. `cliente_test` puede consultar; el superusuario puede realizar operaciones CRUD. El `DELETE` de equipos realiza una baja lógica; una categoría asociada a equipos responde `409 Conflict`.
+
+Para obtener un par de tokens, envía `POST /api/token/` con `username` y `password`. Envía el token de acceso como `Authorization: Bearer <access>` para consumir la API. Renueva el token con `POST /api/token/refresh/` enviando `refresh`.
+
+La página **Demo API** (en `/inventario/api-demo/`) realiza este flujo desde el navegador: solicita un JWT y consume `GET /api/equipos/`. Usa `cliente_test` para comprobar la consulta de solo lectura y `admin_test` para probar acceso administrativo.
+
 ---
 
-## 🤖 Bitácora de Prompts e Inteligencia Artificial
+## Bitácora de Prompts e Inteligencia Artificial
 
 ### Casos de Uso Documentados:
 

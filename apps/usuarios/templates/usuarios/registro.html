@@ -54,6 +54,23 @@
                     {% endif %}
                 </div>
 
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label class="form-label fw-semibold">RUT</label>
+                        {{ form.rut }}
+                        {% if form.rut.errors %}
+                            <div class="text-danger small mt-1">{% for error in form.rut.errors %}{{ error }}{% endfor %}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label fw-semibold">Teléfono</label>
+                        {{ form.telefono }}
+                        {% if form.telefono.errors %}
+                            <div class="text-danger small mt-1">{% for error in form.telefono.errors %}{{ error }}{% endfor %}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Contraseña</label>
                     {{ form.password1 }}

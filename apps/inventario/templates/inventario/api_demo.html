@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Consumo de API | TechRental & Build{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center g-4">
+    <div class="col-lg-10">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-4">
+            <div class="mb-4">
+                <h1 class="h3 fw-bold"><i class="bi bi-braces text-info me-2"></i>Consumo de API REST</h1>
+            </div>
+
+            <form id="api-demo-form" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="api-demo-username">Usuario</label>
+                    <input class="form-control" id="api-demo-username" name="username"
+                           autocomplete="username" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="api-demo-password">Contraseña</label>
+                    <input class="form-control" id="api-demo-password" name="password"
+                           type="password" autocomplete="current-password" required>
+                </div>
+                <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                    <button class="btn btn-info fw-bold text-dark" id="api-demo-submit" type="submit">
+                        Obtener equipos desde la API
+                    </button>
+                </div>
+            </form>
+
+            <div class="alert alert-info mt-4 mb-0" id="api-demo-status"
+                 role="status" aria-live="polite">
+                Ingresa tus credenciales para consultar el inventario.
+            </div>
+        </div>
+
+        <div class="row g-3" id="api-demo-results"></div>
+    </div>
+</div>
+<script src="{% static 'js/api_demo.js' %}"></script>
+{% endblock %}

@@ -1,5 +1,16 @@
 from django import forms
-from .models import EquipoInformatico
+from .models import CategoriaEquipo, EquipoInformatico
+
+
+class CategoriaEquipoForm(forms.ModelForm):
+    class Meta:
+        model = CategoriaEquipo
+        fields = ('nombre', 'descripcion', 'activo')
+        widgets = {
+            'nombre': forms.TextInput(attrs={'class': 'form-control'}),
+            'descripcion': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
+            'activo': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        }
 
 
 class EquipoInformaticoForm(forms.ModelForm):
@@ -33,6 +44,15 @@ class EquipoInformaticoForm(forms.ModelForm):
             'destacado': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
             'activo': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
+
+    def clean_codigo_sku(self):
+        codigo_sku = self.cleaned_data['codigo_sku'].strip()
+        duplicados = EquipoInformatico.objects.filter(codigo_sku__iexact=codigo_sku)
+        if self.instance.pk:
+            duplicados = duplicados.exclude(pk=self.instance.pk)
+        if duplicados.exists():
+            raise forms.ValidationError("Ya existe un equipo con este código SKU.")
+        return codigo_sku
 
     def clean_tarifa_diaria(self):
         tarifa = self.cleaned_data.get('tarifa_diaria')

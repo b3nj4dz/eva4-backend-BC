@@ -3,7 +3,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from apps.cotizaciones.models import SolicitudCotizacion
-from .forms import RegistroForm, LoginForm
+from .forms import LoginForm, PerfilUsuarioForm, RegistroForm
 
 
 def registro_usuario(request):
@@ -56,3 +56,18 @@ def perfil_usuario(request):
         'usuario': request.user,
         'historial': historial
     })
+
+
+@login_required
+def editar_perfil_usuario(request):
+    perfil = request.user.perfil
+    if request.method == 'POST':
+        form = PerfilUsuarioForm(request.POST, instance=perfil)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Tus datos de perfil se actualizaron correctamente.")
+            return redirect('usuarios:perfil')
+    else:
+        form = PerfilUsuarioForm(instance=perfil)
+
+    return render(request, 'usuarios/editar_perfil.html', {'form': form})

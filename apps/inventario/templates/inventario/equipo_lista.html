@@ -20,7 +20,7 @@
                 <a href="?categoria={{ cat.slug }}" class="list-group-item list-group-item-action list-group-tech-item d-flex justify-content-between align-items-center {% if categoria_seleccionada == cat.slug %}active{% endif %}">
                     <span>{{ cat.nombre }}</span>
                     <span class="badge {% if categoria_seleccionada == cat.slug %}bg-dark text-info{% else %}bg-secondary text-white{% endif %} rounded-pill">
-                        {{ cat.equipos.count }}
+                        {{ cat.total_equipos }}
                     </span>
                 </a>
                 {% endfor %}

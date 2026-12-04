@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if categoria %}Editar Categoría{% else %}Nueva Categoría{% endif %} | TechRental & Build{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+            <h1 class="h3 fw-bold mb-4">{% if categoria %}Editar categoría{% else %}Crear categoría{% endif %}</h1>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        {% if field.field.widget.input_type == 'checkbox' %}
+                            <div class="form-check">
+                                {{ field }}
+                                <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            </div>
+                        {% else %}
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                        {% endif %}
+                        {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                    </div>
+                {% endfor %}
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{% url 'inventario:categorias' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-info fw-bold text-dark">Guardar categoría</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

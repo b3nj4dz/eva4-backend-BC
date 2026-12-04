@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar baja | TechRental & Build{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center">
+            <i class="bi bi-exclamation-triangle text-warning display-4 mb-3"></i>
+            <h1 class="h3 fw-bold">Confirmar acción</h1>
+            <p class="text-muted">
+                ¿Confirma que desea eliminar {{ tipo }} <strong>{{ objeto }}</strong>?
+                {% if tipo == 'el equipo' %}El equipo será dado de baja del catálogo.{% endif %}
+                {% if tipo == 'la categoría' %}La categoría no podrá eliminarse mientras tenga equipos asociados.{% endif %}
+            </p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="{% url cancel_url %}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-danger">Confirmar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
