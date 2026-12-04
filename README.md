@@ -2,7 +2,7 @@
 
 Plataforma web desarrollada en Django y Bootstrap 5 para la gestión de arriendo de equipamiento informático empresarial y armado de computadores a medida.
 
-## 📋 Ficha de Registro del Proyecto
+## Ficha de Registro del Proyecto
 
 * **Nombre de la Organización:** TechRental & Build Chile
 * **Modelo de Negocio / Giro:** Arriendo de equipamiento informático para empresas y usuarios 
@@ -20,7 +20,7 @@ python manage.py poblar_datos
 python manage.py runserver
 ```
 
-## 🔐 Usuarios de prueba
+## Usuarios de prueba
 
 El comando `python manage.py poblar_datos` crea estas cuentas para pruebas locales:
 
